@@ -1,12 +1,513 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-surface: var(--surface);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: system-ui, sans-serif;
+:root {
+  --background: #000000;
+  --foreground: #fdfdfd;
+  --card: #0a0d12;
+  --card-foreground: #fdfdfd;
+  --popover: #0a0d12;
+  --popover-foreground: #fdfdfd;
+  --primary: #6936f2;
+  --primary-foreground: #fdfdfd;
+  --secondary: #181d27;
+  --secondary-foreground: #fdfdfd;
+  --muted: #181d27;
+  --muted-foreground: #a4a7ae;
+  --accent: #181d27;
+  --accent-foreground: #fdfdfd;
+  --destructive: #ef4444;
+  --border: #181d27;
+  --input: #181d27;
+  --ring: #6936f2;
+  --brand: #6936f2;
+  --brand-soft: #7f51f9;
+  --surface: #0a0d12;
+  --chart-1: #6936f2;
+  --chart-2: #7f51f9;
+  --chart-3: #a4a7ae;
+  --chart-4: #535862;
+  --chart-5: #181d27;
+  --radius: 0.75rem;
+  --sidebar: #0a0d12;
+  --sidebar-foreground: #fdfdfd;
+  --sidebar-primary: #6936f2;
+  --sidebar-primary-foreground: #fdfdfd;
+  --sidebar-accent: #181d27;
+  --sidebar-accent-foreground: #fdfdfd;
+  --sidebar-border: #181d27;
+  --sidebar-ring: #6936f2;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+.auth-glow {
+  @apply relative min-h-screen;
+}
+
+/* Auth pages — form centered; glow is viewport-fixed */
+.auth-page-init-desktop {
+  min-height: 100svh;
+}
+
+.auth-page-login {
+  @apply relative bg-transparent;
+  min-height: 100svh;
+}
+
+.auth-page-init {
+  min-height: 100svh;
+}
+
+/* Figma InputField text — 39419:9079 (Default + Fill) */
+.auth-input {
+  @apply h-12 rounded-[12px] border-border bg-surface px-4 py-2 text-base font-normal leading-[30px] tracking-[-0.32px] shadow-none outline-none placeholder:font-normal placeholder:text-[#535862] focus-visible:border-border focus-visible:ring-0 dark:bg-surface;
+}
+
+/* Fill — InputField 39419:9124 (semibold 590, neutral/25 #fdfdfd) */
+.auth-input:not(:placeholder-shown) {
+  font-weight: 590;
+  @apply text-[#fdfdfd];
+}
+
+.auth-input:disabled:not(:placeholder-shown) {
+  font-weight: 590;
+  @apply text-[#0a0d12];
+}
+
+.auth-input:-webkit-autofill,
+.auth-input:-webkit-autofill:hover,
+.auth-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #fdfdfd;
+  font-weight: 590;
+  box-shadow: 0 0 0 1000px #0a0d12 inset;
+  transition: background-color 9999s ease-out;
+}
+
+/* Noise & Texture — Figma node 41418:9992 (inside Gradient frame) */
+.auth-noise {
+  background-image: url('/auth/figma-noise-texture.png');
+  background-position: top left;
+  background-size: 1738.35546875px 1738.35546875px;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 2;
+}
+.auth-gradient-frame {
+  pointer-events: none;
+}
+
+/*
+ * Viewport-fixed auth background — always fills the browser window.
+ * Uses cover/% so zoom in/out still keeps glow edge-to-edge (like NexConnect).
+ */
+.auth-bg-fixed {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #000;
+}
+
+.auth-bg-desktop {
+  position: absolute;
+  inset: 0;
+  background-color: #000;
+  background-image:
+    radial-gradient(
+      ellipse 100% 70% at 50% 100%,
+      rgba(105, 54, 242, 0.45) 0%,
+      transparent 60%
+    ),
+    url('/auth/figma-gradient-frame.png');
+  background-repeat: no-repeat;
+  background-position: bottom center, bottom center;
+  background-size: 100% 100%, cover;
+}
+
+.auth-bg-mobile {
+  position: absolute;
+  inset: 0;
+}
+
+/*
+ * Mobile gradient — anchored to viewport bottom, sized in vw/vh
+ */
+.auth-gradient-frame-mobile {
+  bottom: 0;
+  left: 50%;
+  width: min(120vw, 520px);
+  height: min(40vh, 280px);
+  transform: translateX(-50%);
+}
+
+/* Primary blob mobile — Figma 41423:14707 */
+.auth-blob-primary-mobile {
+  bottom: -104.126119%;
+  height: 227.826953%;
+  left: -21.063115%;
+  right: -27.492546%;
+}
+
+/* Secondary blob mobile — Figma 41423:14708 */
+.auth-blob-secondary-mobile {
+  bottom: -131.471922%;
+  height: 282.460947%;
+  left: -23.260357%;
+  right: -35.936763%;
+}
+
+.app-header {
+  @apply sticky top-0 z-40 border-b border-border bg-black;
+}
+
+/* Hide native scrollbar; scroll still works via wheel / touch */
+.scrollbar-hide {
+  -ms-overflow-style: none !important; /* IE / legacy Edge */
+  scrollbar-width: none !important; /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+  background: transparent !important;
+}
+
+.scrollbar-hide::-webkit-scrollbar-thumb,
+.scrollbar-hide::-webkit-scrollbar-track {
+  display: none !important;
+  background: transparent !important;
+}
+
+.search-pill {
+  @apply flex h-12 items-center gap-1.5 rounded-full border border-border bg-surface px-4;
+}
+
+.post-feed {
+  @apply mx-auto flex w-full max-w-[600px] flex-col gap-4 px-4 pb-28 pt-4 md:gap-6 md:pb-10 md:pt-10;
+}
+
+.profile-shell {
+  @apply mx-auto w-full max-w-[812px] px-4 pb-28 pt-4 md:pb-28 md:pt-10;
+}
+
+.profile-mobile-header {
+  @apply sticky top-0 z-40 flex h-16 w-full items-center justify-between border-b border-[#181d27] bg-black px-4 md:hidden;
+}
+
+/* Menu — mobile 41447:5575 / desktop 41423:13840
+ * Outer shell centers horizontally; inner pill handles look + scroll animation. */
+.mobile-nav-shell {
+  @apply pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4 md:bottom-8;
+}
+
+.mobile-nav {
+  @apply pointer-events-auto flex h-16 w-full max-w-[345px] items-center justify-center gap-11 rounded-full border border-[#181d27] bg-[#0a0d12] px-4 backdrop-blur-[50px] md:h-20 md:max-w-[360px] md:gap-[45px] md:backdrop-blur-none;
+}
+
+.profile-success-alert {
+  @apply fixed top-[83px] left-1/2 z-50 flex h-10 w-[min(353px,calc(100%-2rem))] -translate-x-1/2 items-center gap-2 rounded-lg bg-[#079455] px-3 py-2 text-sm font-semibold leading-7 tracking-[-0.28px] text-white shadow-lg md:top-[117px] md:right-[max(1rem,calc((100%-1440px)/2+120px))] md:left-auto md:w-[291px] md:translate-x-0;
+}
+
+/* Edit Profile — Desktop 41420:10871 / Mobile 41437:11736 */
+.edit-profile-mobile-header {
+  @apply sticky top-0 z-40 flex h-16 w-full items-center justify-between border-b border-[#181d27] bg-black px-4 md:hidden;
+}
+
+.edit-profile-shell {
+  @apply mx-auto flex w-full max-w-[800px] flex-col px-4 pb-10 pt-4 md:pb-10 md:pt-10;
+}
+
+.edit-profile-heading {
+  @apply mb-8 items-center gap-3;
+}
+
+.edit-profile-back {
+  @apply flex size-6 shrink-0 items-center justify-center text-[#fdfdfd] transition hover:opacity-80 md:size-8;
+}
+
+.edit-profile-body {
+  @apply flex w-full flex-col items-center gap-4 md:flex-row md:items-start md:gap-12;
+}
+
+.edit-profile-avatar-col {
+  @apply flex w-full max-w-[160px] flex-col items-center gap-4;
+}
+
+.edit-profile-avatar {
+  @apply size-20 md:size-[130px];
+}
+
+.edit-profile-photo-btn {
+  @apply h-10 w-[160px] rounded-full border-[#181d27] bg-transparent px-4 text-sm font-bold tracking-[-0.14px] text-[#fdfdfd] hover:bg-white/5 md:h-12 md:w-full md:border-border md:text-base md:tracking-[-0.32px];
+}
+
+.edit-profile-form {
+  @apply flex w-full min-w-0 flex-1 flex-col gap-4 md:gap-6;
+}
+
+.edit-profile-field {
+  @apply flex w-full flex-col gap-0.5;
+}
+
+.edit-profile-label {
+  @apply text-sm font-bold leading-7 tracking-[-0.28px] text-white;
+}
+
+.edit-profile-helper {
+  @apply text-sm font-medium tracking-[-0.42px] text-[#b41759];
+}
+
+.auth-input[aria-invalid='true'],
+.auth-textarea[aria-invalid='true'] {
+  @apply border-[#b41759];
+}
+
+.auth-textarea {
+  @apply min-h-[101px] resize-none rounded-xl border-border bg-surface px-4 py-2 text-base font-normal tracking-[-0.32px] placeholder:font-normal placeholder:text-[#535862];
+}
+
+.auth-textarea:not(:placeholder-shown) {
+  font-weight: 590;
+  @apply text-[#fdfdfd];
+}
+
+.edit-profile-save-btn {
+  @apply h-10 w-full rounded-full bg-brand text-sm font-bold tracking-[-0.14px] text-[#fdfdfd] hover:bg-brand/90 md:h-12 md:text-base md:tracking-[-0.32px];
+}
+
+.edit-profile-loading {
+  @apply py-16 text-center text-muted-foreground;
+}
+
+/* Add Post — Desktop 41423:12731 / Mobile 41437:11972 */
+.add-post-mobile-header {
+  @apply sticky top-0 z-40 flex h-16 w-full items-center justify-between border-b border-[#181d27] bg-black px-4 md:hidden;
+}
+
+.add-post-shell {
+  @apply mx-auto flex w-full max-w-[452px] flex-col gap-6 px-4 pb-10 pt-4 md:pt-10;
+}
+
+/* Desktop-only back + title (mobile uses sticky header) */
+.add-post-heading {
+  @apply hidden items-center gap-3 md:flex;
+}
+
+.add-post-form {
+  @apply flex w-full flex-col items-stretch gap-4;
+}
+
+.add-post-field {
+  @apply flex w-full flex-col gap-0.5;
+}
+
+.add-post-upload {
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border-radius: 12px;
+  border: 1px dashed #181d27;
+  background: #0a0d12;
+  padding: 16px 24px;
+  text-align: center;
+  appearance: none;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.add-post-upload:hover {
+  border-color: #535862;
+}
+
+.add-post-upload--dragging {
+  border-color: #7f51f9;
+}
+
+.add-post-upload--error {
+  border-color: #b41759;
+}
+
+.add-post-upload--filled {
+  gap: 12px;
+  border-style: solid;
+  cursor: default;
+}
+
+.add-post-upload-icon {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid #181d27;
+  background: transparent;
+}
+
+.add-post-icon {
+  display: block;
+  width: 20px !important;
+  height: 20px !important;
+  max-width: 20px;
+  max-height: 20px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.add-post-upload-copy {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.add-post-upload-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.add-post-upload-link {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 28px;
+  letter-spacing: -0.28px;
+  color: #7f51f9;
+  white-space: nowrap;
+}
+
+.add-post-upload-muted {
+  font-size: 14px;
+  font-weight: 590;
+  line-height: 28px;
+  letter-spacing: -0.28px;
+  color: #535862;
+}
+
+.add-post-preview {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  max-width: 395px;
+  overflow: hidden;
+}
+
+.add-post-image-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+}
+
+.add-post-image-btn {
+  display: flex;
+  height: 40px;
+  align-items: center;
+  gap: 6px;
+  border-radius: 10px;
+  border: 1px solid #181d27;
+  background: #181d27;
+  padding: 0 12px;
+  font-size: 14px;
+  font-weight: 510;
+  letter-spacing: -0.42px;
+  color: #fdfdfd;
+  transition: opacity 0.15s ease;
+}
+
+.add-post-image-btn:hover {
+  opacity: 0.9;
+}
+
+.add-post-image-btn--danger {
+  color: #b41759;
+}
+
+.add-post-caption {
+  @apply min-h-[101px] resize-none rounded-xl border border-[#181d27] bg-[#0a0d12] px-4 py-2 text-base font-normal leading-[30px] tracking-[-0.32px] shadow-none outline-none placeholder:font-normal placeholder:text-[#535862] focus-visible:border-[#181d27] focus-visible:ring-0;
+}
+
+.add-post-caption:not(:placeholder-shown) {
+  font-weight: 400;
+  @apply text-[#fdfdfd];
+}
+
+.add-post-caption[aria-invalid='true'] {
+  border-color: #b41759;
+}
+
+.add-post-share-btn {
+  @apply h-10 w-full rounded-full bg-brand text-sm font-bold tracking-[-0.14px] text-[#fdfdfd] hover:bg-brand/90 md:h-12 md:text-base md:tracking-[-0.32px];
 }
