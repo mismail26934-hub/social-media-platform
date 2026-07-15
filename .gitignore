@@ -21,7 +21,6 @@
 # misc
 .DS_Store
 *.pem
-_rebuild_history.sh
 
 # debug
 npm-debug.log*
