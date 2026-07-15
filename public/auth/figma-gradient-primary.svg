@@ -1,0 +1,47 @@
+<svg width="1440" height="874" viewBox="0 0 1440 874" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="1440" height="874" fill="#1E1E1E"/>
+<g id="Components Page Desktop">
+<path d="M-491 -2172C-491 -2173.1 -490.105 -2174 -489 -2174H7621C7622.1 -2174 7623 -2173.1 7623 -2172V1872C7623 1873.1 7622.1 1874 7621 1874H-489C-490.105 1874 -491 1873.1 -491 1872V-2172Z" fill="#444444"/>
+<path d="M-489 -2174V-2173H7621V-2174V-2175H-489V-2174ZM7623 -2172H7622V1872H7623H7624V-2172H7623ZM7621 1874V1873H-489V1874V1875H7621V1874ZM-491 1872H-490V-2172H-491H-492V1872H-491ZM-489 1874V1873C-489.552 1873 -490 1872.55 -490 1872H-491H-492C-492 1873.66 -490.657 1875 -489 1875V1874ZM7623 1872H7622C7622 1872.55 7621.55 1873 7621 1873V1874V1875C7622.66 1875 7624 1873.66 7624 1872H7623ZM7621 -2174V-2173C7621.55 -2173 7622 -2172.55 7622 -2172H7623H7624C7624 -2173.66 7622.66 -2175 7621 -2175V-2174ZM-489 -2174V-2175C-490.657 -2175 -492 -2173.66 -492 -2172H-491H-490C-490 -2172.55 -489.552 -2173 -489 -2173V-2174Z" fill="white" fill-opacity="0.1"/>
+<g id="_Page Login" clip-path="url(#clip0_8411_155711)">
+<rect width="1440" height="1024" transform="translate(0 -150)" fill="black"/>
+<g id="Gradient" filter="url(#filter0_d_8411_155711)">
+<g clip-path="url(#clip1_8411_155711)">
+<rect x="-404" width="1920" height="1080" rx="120" fill="black"/>
+<g id="Element" filter="url(#filter1_f_8411_155711)">
+<path d="M513.499 668.5C1217.62 802.743 1785.67 116.446 1790 -435.5C1978.26 -218.729 1966.99 592.758 2153.95 1353.46C2387.66 2304.34 1017.88 2003.77 -46.7924 1883.55C-898.527 1787.37 -671.494 370.351 -533 -300C-258.521 -248.77 -289.001 515.5 513.499 668.5Z" fill="url(#paint0_linear_8411_155711)"/>
+</g>
+</g>
+<rect x="-403" y="1" width="1918" height="1078" rx="119" stroke="black" stroke-opacity="0.6" stroke-width="2"/>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_8411_155711" x="-432" y="0" width="1976" height="1140" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feMorphology radius="12" operator="erode" in="SourceAlpha" result="effect1_dropShadow_8411_155711"/>
+<feOffset dy="32"/>
+<feGaussianBlur stdDeviation="20"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_8411_155711"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_8411_155711" result="shape"/>
+</filter>
+<filter id="filter1_f_8411_155711" x="-967.963" y="-735.5" width="3448.26" height="3060.53" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="150" result="effect1_foregroundBlur_8411_155711"/>
+</filter>
+<linearGradient id="paint0_linear_8411_155711" x1="1069.81" y1="888.65" x2="-40.3002" y2="888.65" gradientUnits="userSpaceOnUse">
+<stop stop-color="#5613A3"/>
+<stop offset="1" stop-color="#522BC8"/>
+</linearGradient>
+<clipPath id="clip0_8411_155711">
+<rect width="1440" height="1024" fill="white" transform="translate(0 -150)"/>
+</clipPath>
+<clipPath id="clip1_8411_155711">
+<rect x="-404" width="1920" height="1080" rx="120" fill="white"/>
+</clipPath>
+</defs>
+</svg>
