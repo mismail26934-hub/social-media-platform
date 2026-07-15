@@ -43,6 +43,7 @@ export function RegisterForm({ variant = "mobile" }: RegisterFormProps) {
   const hydrated = useAppSelector((s) => s.auth.hydrated);
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
 
   const form = useForm<FormValues>({
@@ -156,15 +157,15 @@ export function RegisterForm({ variant = "mobile" }: RegisterFormProps) {
           <div className="relative">
             <Input
               id={`confirmPassword-${variant}`}
-              type={showPassword ? "text" : "password"}
+              type={showConfirmPassword ? "text" : "password"}
               placeholder="Enter your confirm password"
               aria-invalid={!!form.formState.errors.confirmPassword}
               className="auth-input pr-11"
               {...form.register("confirmPassword")}
             />
             <PasswordEyeToggle
-              visible={showPassword}
-              onToggle={() => setShowPassword((v) => !v)}
+              visible={showConfirmPassword}
+              onToggle={() => setShowConfirmPassword((v) => !v)}
             />
           </div>
           {form.formState.errors.confirmPassword ? (
