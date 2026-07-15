@@ -234,7 +234,7 @@ export function ProfilePage({ username }: ProfilePageProps) {
 
       {token ? (
         <MobileNav
-          active={isOwnProfile ? "profile" : "home"}
+          active={isOwnProfile ? "profile" : "none"}
           onAddPost={() => router.push("/posts/new")}
         />
       ) : null}

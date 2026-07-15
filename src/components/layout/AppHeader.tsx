@@ -321,7 +321,7 @@ export function MobileNav({
   active,
   onAddPost,
 }: {
-  active: "home" | "profile" | "search";
+  active: "home" | "profile" | "search" | "none";
   onAddPost?: () => void;
 }) {
   const { scrollY } = useScroll();
@@ -361,13 +361,19 @@ export function MobileNav({
             "flex w-[94px] flex-col items-center justify-center gap-0.5 text-xs tracking-normal md:gap-1 md:text-base md:tracking-[-0.32px]",
             active === "home"
               ? "font-bold text-brand-soft"
-              : "font-normal text-[#a4a7ae]",
+              : active === "none"
+                ? "font-bold text-[#fdfdfd]"
+                : "font-normal text-[#a4a7ae]",
           )}
         >
           <HomeIcon
             className={cn(
               "size-5 md:size-6",
-              active === "home" ? "text-brand-soft" : "text-[#a4a7ae]",
+              active === "home"
+                ? "text-brand-soft"
+                : active === "none"
+                  ? "text-[#fdfdfd]"
+                  : "text-[#a4a7ae]",
             )}
           />
           Home
