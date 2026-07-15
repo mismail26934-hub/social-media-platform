@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Eye, EyeOff } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type PasswordEyeToggleProps = {
@@ -16,21 +16,18 @@ export function PasswordEyeToggle({
     <button
       type="button"
       className={cn(
-        "absolute top-1/2 right-4 -translate-y-1/2 opacity-80 transition-opacity hover:opacity-100",
+        "absolute top-1/2 right-4 -translate-y-1/2 text-[#717680] opacity-80 transition-opacity hover:opacity-100",
         className,
       )}
       onClick={onToggle}
       aria-label={visible ? "Hide password" : "Show password"}
       data-name="eye"
     >
-      <Image
-        src="/auth/eye.svg"
-        alt=""
-        width={20}
-        height={20}
-        className={cn("size-5", visible && "opacity-50")}
-        aria-hidden
-      />
+      {visible ? (
+        <Eye className="size-5" aria-hidden strokeWidth={1.67} />
+      ) : (
+        <EyeOff className="size-5" aria-hidden strokeWidth={1.67} />
+      )}
     </button>
   );
 }
